@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichas de Entrevista — E.E. Júlio Seco de Carvalho</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #05080f;
+  --bg1:      #080c18;
+  --bg2:      #0c1224;
+  --surface:  #101828;
+  --surface2: #141f33;
+  --surface3: #1a2840;
+  --border:   #1e2f4d;
+  --border2:  #273d60;
+  --border3:  #2e4870;
+  --a1:       #3d7fff;
+  --a1h:      #6699ff;
+  --a2:       #b06aff;
+  --a3:       #00e5b0;
+  --a4:       #ff5e87;
+  --a5:       #ffc23d;
+  --text:     #dde8ff;
+  --text2:    #8a9ec0;
+  --text3:    #4d6080;
+  --muted:    #2e4060;
+  --red:      #ff5e5e;
+  --green:    #00e5b0;
+  --yellow:   #ffc23d;
+  --purple:   #b06aff;
+
+  --sala-1A: #3d7fff;
+  --sala-1B: #b06aff;
+
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── AMBIENT BG ── */
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.ambient::before {
+  content:'';
+  position:absolute;
+  width:800px; height:800px;
+  background: radial-gradient(circle, rgba(61,127,255,0.09) 0%, transparent 70%);
+  top: -200px; left: -100px;
+  animation: amb1 12s ease-in-out infinite alternate;
+}
+.ambient::after {
+  content:'';
+  position:absolute;
+  width:600px; height:600px;
+  background: radial-gradient(circle, rgba(176,106,255,0.07) 0%, transparent 70%);
+  bottom: -100px; right: -50px;
+  animation: amb2 15s ease-in-out infinite alternate;
+}
+.ambient-dot {
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,229,176,0.05) 0%, transparent 70%);
+  bottom: 30%; left: 40%;
+  animation: amb3 18s ease-in-out infinite alternate;
+}
+@keyframes amb1 { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(80px,60px) scale(1.2)} }
+@keyframes amb2 { 0%{transform:translate(0,0)} 100%{transform:translate(-60px,-80px) scale(1.15)} }
+@keyframes amb3 { 0%{transform:translate(0,0)} 100%{transform:translate(-40px,50px) scale(0.9)} }
+
+/* ── GRID OVERLAY ── */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(61,127,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61,127,255,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
+
+/* ── LAYOUT ── */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg) 100%);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  padding: 32px 24px 28px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.sidebar-brand::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 24px; right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--a1), var(--a2), transparent);
+  opacity: 0.6;
+}
+.brand-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 16px; height: 1px;
+  background: var(--a1);
+}
+.brand-school {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.brand-school em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--a1), var(--a1h));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.brand-sub {
+  font-size: 0.7rem;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  margin-top: 8px;
+}
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(61,127,255,0.1);
+  border: 1px solid rgba(61,127,255,0.2);
+  color: var(--a1);
+  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-top: 10px;
+}
+.brand-badge::before { content:'●'; font-size: 0.5rem; }
+
+.sidebar-nav {
+  padding: 24px 16px;
+  flex: 1;
+}
+.nav-section-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 0 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.sala-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text2);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: 12px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  margin-bottom: 6px;
+  position: relative;
+  overflow: hidden;
+}
+.sala-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+  background: linear-gradient(135deg, rgba(61,127,255,0.06) 0%, transparent 100%);
+}
+.sala-btn:hover { background: var(--surface); border-color: var(--border); color: var(--text); }
+.sala-btn:hover::before { opacity: 1; }
+.sala-btn.active {
+  background: var(--surface2);
+  border-color: var(--border2);
+  color: var(--text);
+  font-weight: 600;
+}
+.sala-btn.active::before { opacity: 1; }
+
+.sala-icon {
+  width: 36px; height: 36px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+}
+.sala-icon::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius: 11px;
+  border: 1px solid currentColor;
+  opacity: 0.3;
+}
+
+.sala-info { flex: 1; }
+.sala-name { display: block; font-weight: 500; }
+.sala-sub { display: block; font-size: 0.68rem; color: var(--text3); margin-top: 2px; font-family: var(--font-mono); }
+
+.sala-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 99px;
+  color: var(--text3);
+  min-width: 28px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.sala-btn.active .sala-count { border-color: var(--border2); color: var(--text2); }
+
+/* SIDEBAR FOOTER */
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+.total-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+.total-card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--a1), var(--a2));
+}
+.total-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.total-lbl { font-size: 0.65rem; color: var(--text3); font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.total-val { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 700; color: var(--text); }
+.total-progress {
+  height: 4px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.total-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--a1), var(--a2));
+  border-radius: 99px;
+  transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+.year-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text3);
+  letter-spacing: 0.15em;
+}
+.year-tag span { color: var(--a1); font-weight: 700; }
+
+/* ── MAIN ── */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── INTRO SECTION ── */
+.intro-section {
+  background: linear-gradient(180deg, var(--bg1) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 52px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.intro-section::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle at 80% 20%, rgba(61,127,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.intro-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--a1), var(--a2), transparent);
+  opacity: 0.4;
+}
+
+.intro-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--a1);
+  margin-bottom: 18px;
+}
+.intro-eyebrow::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--a1);
+  box-shadow: 0 0 8px var(--a1);
+}
+.intro-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.intro-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--a1) 0%, var(--a2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.intro-school-name {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--a3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.intro-school-name::before {
+  content: '▸';
+  color: var(--a3);
+}
+
+.intro-desc {
+  max-width: 680px;
+  font-size: 0.92rem;
+  color: var(--text2);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+.intro-desc strong { color: var(--text); font-weight: 600; }
+
+.intro-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  border: 1px solid;
+  transition: all 0.2s;
+}
+.chip-blue { background: rgba(61,127,255,0.1); border-color: rgba(61,127,255,0.25); color: var(--a1); }
+.chip-purple { background: rgba(176,106,255,0.1); border-color: rgba(176,106,255,0.25); color: var(--a2); }
+.chip-green { background: rgba(0,229,176,0.1); border-color: rgba(0,229,176,0.25); color: var(--a3); }
+.chip-yellow { background: rgba(255,194,61,0.1); border-color: rgba(255,194,61,0.25); color: var(--a5); }
+
+.intro-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  margin-bottom: 28px;
+}
+
+.intro-instructions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 780px;
+}
+.instr-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.instr-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.instr-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+.instr-card:nth-child(1)::before { background: var(--a1); }
+.instr-card:nth-child(2)::before { background: var(--a2); }
+.instr-card:nth-child(3)::before { background: var(--a3); }
+.instr-num {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  opacity: 0.15;
+  line-height: 1;
+}
+.instr-card:nth-child(1) .instr-num { color: var(--a1); }
+.instr-card:nth-child(2) .instr-num { color: var(--a2); }
+.instr-card:nth-child(3) .instr-num { color: var(--a3); }
+.instr-title { font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.instr-desc { font-size: 0.72rem; color: var(--text3); line-height: 1.55; }
+
+/* ── CONTENT AREA ── */
+.content-area {
+  flex: 1;
+  padding: 36px 52px 52px;
+}
+
+/* PAGE HEADER */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.page-header-left {}
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-sep { color: var(--text3); opacity: 0.4; }
+.breadcrumb-active { color: var(--a1); }
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--text);
+}
+.page-title-indicator {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+}
+.page-title-indicator::after {
+  content:'';
+  position:absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.3;
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0%{transform:scale(0.8);opacity:0.5}
+  100%{transform:scale(1.8);opacity:0}
+}
+
+.btn-novo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--a1);
+  color: #fff;
+  border: none;
+  padding: 13px 24px;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 4px 24px rgba(61,127,255,0.35), 0 0 0 1px rgba(61,127,255,0.3);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.btn-novo::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+}
+.btn-novo:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 32px rgba(61,127,255,0.5), 0 0 0 1px rgba(61,127,255,0.5);
+}
+.btn-novo svg { flex-shrink: 0; }
+
+/* STATS */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.stat-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.stat-card::after {
+  content:'';
+  position:absolute;
+  bottom: 0; right: 0;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  opacity: 0.06;
+  transform: translate(20px, 20px);
+}
+.stat-card:nth-child(1) { border-top: 2px solid var(--a1); }
+.stat-card:nth-child(1)::after { background: var(--a1); }
+.stat-card:nth-child(2) { border-top: 2px solid var(--a2); }
+.stat-card:nth-child(2)::after { background: var(--a2); }
+.stat-card:nth-child(3) { border-top: 2px solid var(--a3); }
+.stat-card:nth-child(3)::after { background: var(--a3); }
+
+.stat-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+.stat-card:nth-child(1) .stat-icon { background: rgba(61,127,255,0.12); }
+.stat-card:nth-child(2) .stat-icon { background: rgba(176,106,255,0.12); }
+.stat-card:nth-child(3) .stat-icon { background: rgba(0,229,176,0.12); }
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-card:nth-child(1) .stat-num { color: var(--a1); }
+.stat-card:nth-child(2) .stat-num { color: var(--a2); }
+.stat-card:nth-child(3) .stat-num { color: var(--a3); }
+.stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 14px;
+}
+.stat-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.8s cubic-bezier(0.34,1.56,0.64,1);
+}
+.stat-card:nth-child(1) .stat-bar-fill { background: linear-gradient(90deg, var(--a1), var(--a1h)); }
+.stat-card:nth-child(2) .stat-bar-fill { background: linear-gradient(90deg, var(--a2), #cc90ff); }
+.stat-card:nth-child(3) .stat-bar-fill { background: linear-gradient(90deg, var(--a3), #40ffcc); }
+
+/* LIMIT WARN */
+.limit-warn {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,94,94,0.07);
+  border: 1px solid rgba(255,94,94,0.2);
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-size: 0.82rem;
+  color: var(--red);
+  margin-bottom: 20px;
+  font-family: var(--font-mono);
+}
+
+/* ALUNOS LIST */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+.list-title {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.list-title::before {
+  content:'';
+  width: 12px; height: 1px;
+  background: var(--text3);
+}
+.list-count-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text3);
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.alunos-grid { display: flex; flex-direction: column; gap: 8px; }
+
+.aluno-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.aluno-card::before {
+  content:'';
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width: 3px;
+  border-radius: 16px 0 0 16px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.aluno-card:hover {
+  background: var(--surface2);
+  border-color: var(--border2);
+  transform: translateX(4px);
+}
+.aluno-card:hover::before { opacity: 1; }
+
+.aluno-avatar {
+  width: 44px; height: 44px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  flex-shrink: 0;
+  position: relative;
+}
+.aluno-info { flex: 1; min-width: 0; }
+.aluno-nome {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+.aluno-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.7rem;
+  color: var(--text3);
+  font-family: var(--font-mono);
+}
+.aluno-meta span::before { content: '· '; opacity: 0.5; }
+.aluno-meta span:first-child::before { display: none; }
+
+.aluno-badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-left: auto; padding-right: 12px; }
+.badge {
+  font-size: 0.58rem;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-family: var(--font-mono);
+  border: 1px solid;
+}
+.badge-turno { background: rgba(61,127,255,0.1); color: var(--a1); border-color: rgba(61,127,255,0.2); }
+.badge-fuma { background: rgba(255,94,94,0.1); color: var(--red); border-color: rgba(255,94,94,0.2); }
+.badge-gravida { background: rgba(255,194,61,0.1); color: var(--a5); border-color: rgba(255,194,61,0.2); }
+.badge-filhos { background: rgba(176,106,255,0.1); color: var(--a2); border-color: rgba(176,106,255,0.2); }
+.badge-alcool { background: rgba(0,229,176,0.1); color: var(--a3); border-color: rgba(0,229,176,0.2); }
+
+.btn-del {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text3);
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-del:hover {
+  background: rgba(255,94,94,0.12);
+  color: var(--red);
+  border-color: rgba(255,94,94,0.3);
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+}
+.empty-icon {
+  width: 72px; height: 72px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 20px;
+  opacity: 0.5;
+}
+.empty-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+.empty-sub { font-size: 0.78rem; color: var(--text3); font-family: var(--font-mono); }
+
+/* ── MODAL BASE ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,5,12,0.9);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px) saturate(0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  overflow-y: auto;
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+.modal-top {
+  background: linear-gradient(135deg, var(--surface2) 0%, var(--surface) 100%);
+  padding: 28px 32px 22px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 24px 24px 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.modal-title-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.modal-subtitle {
+  font-size: 0.72rem;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  padding-left: 22px;
+}
+
+.modal-body { padding: 28px 32px; }
+
+/* FORM SECTIONS */
+.fsec { margin-bottom: 32px; }
+.fsec-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.fsec-header::after {
+  content:'';
+  position:absolute;
+  bottom: -1px; left: 0;
+  width: 48px; height: 1px;
+}
+.fsec:nth-child(1) .fsec-header::after { background: var(--a1); }
+.fsec:nth-child(2) .fsec-header::after { background: var(--a2); }
+.fsec:nth-child(3) .fsec-header::after { background: var(--a3); }
+.fsec:nth-child(4) .fsec-header::after { background: var(--a5); }
+.fsec:nth-child(5) .fsec-header::after { background: var(--a4); }
+.fsec:nth-child(6) .fsec-header::after { background: var(--a1); }
+.fsec:nth-child(7) .fsec-header::after { background: var(--a2); }
+.fsec:nth-child(8) .fsec-header::after { background: var(--a3); }
+.fsec:nth-child(9) .fsec-header::after { background: var(--a5); }
+
+.fsec-icon {
+  width: 28px; height: 28px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.fsec-title {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ffull { grid-column: 1 / -1; }
+
+.flabel {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text2);
+  margin-bottom: 7px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.flabel-req::after { content: ' *'; color: var(--a1); }
+
+input[type=text],
+input[type=number],
+select,
+textarea {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: all 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--a1);
+  box-shadow: 0 0 0 3px rgba(61,127,255,0.15);
+  background: var(--bg1);
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234d6080' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+select option { background: var(--surface); }
+textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+::placeholder { color: var(--text3); opacity: 0.7; }
+
+.rgroup { display: flex; gap: 8px; flex-wrap: wrap; }
+.rgroup.col { flex-direction: column; }
+
+.rlabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--text2);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 9px 15px;
+  border-radius: 10px;
+  transition: all 0.15s;
+  user-select: none;
+  white-space: nowrap;
+}
+.rlabel:hover { border-color: var(--border2); color: var(--text); }
+.rlabel input[type=radio] { width: auto; padding: 0; accent-color: var(--a1); flex-shrink: 0; }
+.rlabel:has(input:checked) {
+  border-color: var(--a1);
+  background: rgba(61,127,255,0.1);
+  color: var(--a1);
+  box-shadow: 0 0 0 1px rgba(61,127,255,0.2);
+}
+
+.cond-field { margin-top: 10px; display: none; }
+
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 20px 32px 28px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 0 0 24px 24px;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+.btn-cancel {
+  background: none;
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  padding: 11px 22px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-cancel:hover { border-color: var(--text3); color: var(--text); }
+.btn-save {
+  background: var(--a1);
+  color: #fff;
+  border: none;
+  padding: 11px 30px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 4px 20px rgba(61,127,255,0.35);
+}
+.btn-save:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(61,127,255,0.5); }
+
+/* DETAIL MODAL */
+.dt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.dt-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.dt-row:hover { background: var(--bg1); }
+.dt-row.full { grid-column: 1 / -1; }
+.dt-key { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text3); font-family: var(--font-mono); }
+.dt-val { font-size: 0.875rem; color: var(--text); font-weight: 500; }
+
+.obs-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.82rem;
+  color: var(--text2);
+  white-space: pre-wrap;
+  min-height: 56px;
+  line-height: 1.65;
+  font-family: var(--font-body);
+}
+.dt-sec-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin: 18px 0 8px;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-size: 0.82rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 999;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { font-size: 1rem; flex-shrink: 0; }
+.toast-msg { font-family: var(--font-body); }
+
+/* INDEXEDDB STATUS */
+.db-status {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+  pointer-events: none;
+}
+.db-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--a3);
+  box-shadow: 0 0 6px var(--a3);
+  animation: blink 2s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .intro-instructions { grid-template-columns: 1fr 1fr; }
+  .content-area { padding: 28px 28px 40px; }
+  .intro-section { padding: 36px 28px 32px; }
+}
+@media (max-width: 700px) {
+  .sidebar { width: 210px; }
+  .fgrid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr; }
+  .dt-grid { grid-template-columns: 1fr; }
+  .intro-instructions { grid-template-columns: 1fr; }
+  .intro-title { font-size: 2rem; }
+}
+@media (max-width: 540px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; flex-direction: row; align-items: center; }
+  .sidebar-brand { display: none; }
+  .sidebar-nav { display: flex; gap: 8px; overflow-x: auto; padding: 12px; flex: 1; }
+  .sidebar-footer { display: none; }
+  .sala-btn { flex-shrink: 0; width: auto; padding: 8px 12px; }
+  .sala-sub { display: none; }
+  .intro-title { font-size: 1.6rem; }
+  .content-area, .intro-section { padding: 20px 16px; }
+  .modal-body, .modal-top, .modal-footer { padding-left: 18px; padding-right: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="ambient"><div class="ambient-dot"></div></div>
+<div class="grid-overlay"></div>
+
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-eyebrow">Sistema Escolar</div>
+      <div class="brand-school">E.E. <em>Júlio Seco<br>de Carvalho</em></div>
+      <div class="brand-sub">Pesquisa de Censo Escolar</div>
+      <div class="brand-badge">2026</div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Turmas</div>
+
+      <button class="sala-btn active" onclick="setSala('1A')" id="btn-1A">
+        <div class="sala-icon" style="background:rgba(61,127,255,0.12);color:#3d7fff">1A</div>
+        <div class="sala-info">
+          <span class="sala-name">Turma 1A</span>
+          <span class="sala-sub">1º Ano — A</span>
+        </div>
+        <span class="sala-count" id="count-1A">0</span>
+      </button>
+
+      <button class="sala-btn" onclick="setSala('1B')" id="btn-1B">
+        <div class="sala-icon" style="background:rgba(176,106,255,0.12);color:#b06aff">1B</div>
+        <div class="sala-info">
+          <span class="sala-name">Turma 1B</span>
+          <span class="sala-sub">1º Ano — B</span>
+        </div>
+        <span class="sala-count" id="count-1B">0</span>
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="total-card">
+        <div class="total-top">
+          <span class="total-lbl">Total geral</span>
+          <span class="total-val" id="sidebar-total">0 / 130</span>
+        </div>
+        <div class="total-progress">
+          <div class="total-progress-fill" id="total-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="year-tag">CENSO · <span>2026</span> · JSC</div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+
+    <!-- INTRO SECTION -->
+    <section class="intro-section" id="intro-section">
+      <div class="intro-eyebrow">Fichas de Entrevista — Censo Escolar</div>
+      <div class="intro-title">Pesquisa de<br><em>Perfil Discente</em></div>
+      <div class="intro-school-name">E.E. Júlio Seco de Carvalho</div>
+      <p class="intro-desc">
+        Esta ferramenta foi desenvolvida para apoiar o levantamento do <strong>perfil socioeconômico, familiar e de saúde</strong> dos alunos da escola. As informações são coletadas individualmente por meio de entrevistas e <strong>armazenadas com segurança</strong> — os dados permanecem salvos mesmo após fechar o navegador ou desligar o computador.
+      </p>
+      <div class="intro-chips">
+        <span class="chip chip-blue">📊 Dados persistentes</span>
+        <span class="chip chip-purple">🔒 Armazenamento local seguro</span>
+        <span class="chip chip-green">👥 Perfil socioeconômico</span>
+        <span class="chip chip-yellow">🏫 2 Turmas · 130 vagas</span>
+      </div>
+      <div class="intro-divider"></div>
+      <div class="intro-instructions">
+        <div class="instr-card">
+          <div class="instr-num">01</div>
+          <div class="instr-title">Selecione a Turma</div>
+          <div class="instr-desc">Escolha na barra lateral a turma do aluno a ser entrevistado (1A ou 1B).</div>
+        </div>
+        <div class="instr-card">
+          <div class="instr-num">02</div>
+          <div class="instr-title">Cadastre o Aluno</div>
+          <div class="instr-desc">Clique em "Novo Aluno" e preencha todos os campos da ficha durante a entrevista.</div>
+        </div>
+        <div class="instr-card">
+          <div class="instr-num">03</div>
+          <div class="instr-title">Dados Salvo Automaticamente</div>
+          <div class="instr-desc">Ao salvar, os dados são gravados permanentemente. Nenhuma informação é perdida.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <div class="content-area">
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="breadcrumb">
+            <span>Fichas</span>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-active" id="bc-sala">Turma 1A</span>
+          </div>
+          <div class="page-title">
+            <span class="page-title-indicator" id="title-dot" style="background:#3d7fff;color:#3d7fff"></span>
+            Turma&nbsp;<span id="title-sala">1A</span>
+          </div>
+        </div>
+        <button class="btn-novo" onclick="openForm()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Novo Aluno
+        </button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon">🎓</div>
+          <div class="stat-num" id="stat-turma">0</div>
+          <div class="stat-lbl">Alunos nesta turma</div>
+          <div class="stat-bar"><div class="stat-bar-fill" id="bar-turma" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-num" id="stat-geral">0</div>
+          <div class="stat-lbl">Total cadastrado</div>
+          <div class="stat-bar"><div class="stat-bar-fill" id="bar-geral" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🪑</div>
+          <div class="stat-num" id="stat-vagas">130</div>
+          <div class="stat-lbl">Vagas disponíveis</div>
+          <div class="stat-bar"><div class="stat-bar-fill" id="bar-vagas" style="width:100%"></div></div>
+        </div>
+      </div>
+
+      <div id="limit-warn" class="limit-warn">
+        ⚠️&nbsp; Limite de 130 alunos atingido. Não é possível cadastrar mais fichas.
+      </div>
+
+      <div class="list-header">
+        <span class="list-title">Fichas cadastradas</span>
+        <span class="list-count-badge" id="list-count">0 alunos</span>
+      </div>
+
+      <div class="alunos-grid" id="alunos-list"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ===== FORM MODAL ===== -->
+<div class="modal-overlay" id="form-modal">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-title">
+        <span class="modal-title-dot" id="fm-dot" style="background:#3d7fff;box-shadow:0 0 8px #3d7fff"></span>
+        Nova Ficha — Turma <span id="fm-sala">1A</span>
+      </div>
+      <div class="modal-subtitle">Preencha os dados conforme a entrevista com o aluno</div>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- IDENTIFICAÇÃO -->
+      <div class="fsec">
+        <div class="fsec-header">
+          <div class="fsec-icon">👤</div>
+          <span class="fsec-title">Identificação do Aluno</span>
+        </div>
+        <div class="fgrid">
+          <div class="ffull">
+            <label class="flabel flabel-req">Nome completo</label>
+            <input type="text" id="f-nome" placeholder="Nome completo do aluno">
+          </div>
+          <div>
+            <label class="flabel">Idade</label>
+            <input type="number" id="f-idade" min="5" max="30" placeholder="Ex: 16">
+          </div>
+          <div>
+            <label class="flabel">Gênero</label>
+            <select id="f-genero">
+              <option value="">Selecionar...</option>
+              <option>Masculino</option>
+              <option>Feminino</option>
+              <option>Não-binário</option>
+              <option>Prefiro não informar</option>
+            </select>
+          </div>
+          <div>
+            <label class="flabel">Raça / Etnia</label>
+            <select id="f-raca">
+              <option value="">Selecionar...</option>
+              <option>Branca</option>
+              <option>Preta</option>
+              <option>Parda</option>
+              <option>Amarela</option>
+              <option>Vermelha (indígena)</option>
+              <option>Outras</option>
+            </select>
+          </div>
+          <div>
+            <label class="flabel">Série / Ano escolar</label>
+            <input type="text" id="f-serie" placeholder="Ex: 1º Ano">
+          </div>
+          <div>
+            <label class="flabel">Função / Cargo</label>
+            <input type="text" id="f-funcao" placeholder="Ex: Estudante, Estagiário...">
+          </div>
+        </div>
+      </div>
+
+      <!-- TURNO -->
+      <div class="fsec">
+        <div class="fsec-header">
+          <div class="fsec-icon">🕐</div>
+          <span class="fsec-title">Turno</span>
+        </div>
+        <div class="rgroup">
+          <label class="rlabel"><input type="radio" name="turno" value="Manhã"> Manhã</label>
+          <label class="rlabel"><input type="radio" name="turno" value="Tarde"> Tarde</label>
+          <label class="rlabel"><input type="radio" name="turno" value="Noite"> Noite</label>
+        </div>
+      </div>
+
+      <!-- FAMÍLIA -->
+      <div class="fsec">
+        <div class="fsec-header">
+          <div class="fsec-icon">👨‍👩‍👧</div>
+          <span class="fsec-title">Situação Familiar</span>
+        </div>
+        <div class="fgrid">
+          <div>
+            <label class="flabel">Possui filhos?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="filhos" value="Não" onchange="showCond('cond-filhos',false)"> Não</label>
+              <label class="rlabel"><input type="radio" name="filhos" value="Sim" onchange="showCond('cond-filhos',true)"> Sim</label>
+            </div>
+            <div class="cond-field" id="cond-filhos">
+              <input type="number" id="f-filhos-qtd" placeholder="Quantos filhos?" min="1">
+            </div>
+          </div>
+          <div>
+            <label class="flabel">Tem irmãos?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="irmaos" value="Não" onchange="showCond('cond-irmaos',false)"> Não</label>
+              <label class="rlabel"><input type="radio" name="irmaos" value="Sim" onchange="showCond('cond-irmaos',true)"> Sim</label>
+            </div>
+            <div class="cond-field" id="cond-irmaos">
+              <input type="number" id="f-irmaos-qtd" placeholder="Quantos irmãos?" min="1">
+            </div>
+          </div>
+          <div>
+            <label class="flabel">Está grávida?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="gravida" value="Não"> Não</label>
+              <label class="rlabel"><input type="radio" name="gravida" value="Sim"> Sim</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MORADIA -->
+      <div class="fsec">
+        <div class="fsec-header">
+          <div class="fsec-icon">🏠</div>
+          <span class="fsec-title">Moradia</span>
+        </div>
+        <div class="fgrid">
+          <div>
+            <label class="flabel">Bairro onde vive</label>
+            <input type="text" id="f-bairro" placeholder="Nome do bairro">
+          </div>
+          <div>
+            <label class="flabel">Tipo de moradia</label>
+            <select id="f-moradia">
+              <option value="">Selecionar...</option>
+              <option>Apartamento</option>
+              <option>Casa</option>
+              <option>Moradia coletiva</option>
+              <option>Outros</option>
+            </select>
+          </div>
+          <div class="ffull">
+            <label class="flabel">Possui esgotamento sanitário adequado?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="esgoto" value="Sim"> Sim</label>
+              <label class="rlabel"><input type="radio" name="esgoto" value="Não"> Não</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECNOLOGIA -->
+      <div class="fsec">
+        <div class="fsec-header">
+          <div class="fsec-icon">💻</div>
+          <span class="fsec-title">Acesso à Tecnologia</span>
+        </div>
+        <div class="fgrid">
+          <div>
+            <label class="flabel">Tem computador em casa?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="computador" value="Não" onchange="showCond('cond-comp',false)"> Não</label>
+              <label class="rlabel"><input type="radio" name="computador" value="Sim" onchange="showCond('cond-comp',true)"> Sim</label>
+            </div>
+            <div class="cond-field" id="cond-comp">
+              <input type="number" id="f-comp-qtd" placeholder="Quantas pessoas usam?" min="1">
+            </div>
+          </div>
+          <div>
+            <label class="flabel">Tem celular em casa?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="celular" value="Não" onchange="showCond('cond-cel',false)"> Não</label>
+              <label class="rlabel"><input type="radio" name="celular" value="Sim" onchange="showCond('cond-cel',true)"> Sim</label>
+            </div>
+            <div class="cond-field" id="cond-cel">
+              <input type="number" id="f-cel-qtd" placeholder="Quantas pessoas usam?" min="1">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAÚDE -->
+      <div class="fsec">
+        <div class="fsec-header">
+          <div class="fsec-icon">🏥</div>
+          <span class="fsec-title">Saúde</span>
+        </div>
+        <div class="fgrid">
+          <div class="ffull">
+            <label class="flabel">Possui alguma doença ou problema de saúde?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="doenca" value="Não" onchange="showCond('cond-doenca',false)"> Não</label>
+              <label class="rlabel"><input type="radio" name="doenca" value="Sim" onchange="showCond('cond-doenca',true)"> Sim — Qual?</label>
+            </div>
+            <div class="cond-field" id="cond-doenca">
+              <input type="text" id="f-doenca-qual" placeholder="Descreva a doença ou problema de saúde">
+            </div>
+          </div>
+          <div class="ffull">
+            <label class="flabel">Toma algum medicamento regularmente?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="medicamento" value="Não" onchange="showCond('cond-med',false)"> Não</label>
+              <label class="rlabel"><input type="radio" name="medicamento" value="Sim" onchange="showCond('cond-med',true)"> Sim — Qual?</label>
+            </div>
+            <div class="cond-field" id="cond-med">
+              <input type="text" id="f-med-qual" placeholder="Nome do medicamento">
+            </div>
+          </div>
+          <div>
+            <label class="flabel">Você fuma?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="fuma" value="Não"> Não</label>
+              <label class="rlabel"><input type="radio" name="fuma" value="Sim"> Sim</label>
+            </div>
+          </div>
+          <div>
+            <label class="flabel">Consome bebida alcoólica?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="alcool" value="Não"> Não</label>
+              <label class="rlabel"><input type="radio" name="alcool" value="Sim"> Sim</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONVIVÊNCIA -->
+      <div class="fsec">
+        <div class="fsec-header">
+          <div class="fsec-icon">🏫</div>
+          <span class="fsec-title">Convivência Escolar</span>
+        </div>
+        <div class="fgrid">
+          <div>
+            <label class="flabel">Como é sua convivência na escola?</label>
+            <div class="rgroup col">
+              <label class="rlabel"><input type="radio" name="convivencia" value="Boa"> Boa</label>
+              <label class="rlabel"><input type="radio" name="convivencia" value="Regular"> Regular</label>
+              <label class="rlabel"><input type="radio" name="convivencia" value="Precisa melhorar"> Precisa melhorar</label>
+            </div>
+          </div>
+          <div>
+            <label class="flabel">Facilidade em fazer amigos?</label>
+            <div class="rgroup" style="margin-bottom:14px">
+              <label class="rlabel"><input type="radio" name="amigos" value="Sim"> Sim</label>
+              <label class="rlabel"><input type="radio" name="amigos" value="Não"> Não</label>
+            </div>
+            <label class="flabel">Já sofreu ou presenciou bullying?</label>
+            <div class="rgroup">
+              <label class="rlabel"><input type="radio" name="bullying" value="Não"> Não</label>
+              <label class="rlabel"><input type="radio" name="bullying" value="Sim"> Sim</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTRAS -->
+      <div class="fsec">
+        <div class="fsec-header">
+          <div class="fsec-icon">📝</div>
+          <span class="fsec-title">Outras Perguntas Pertinentes</span>
+        </div>
+        <textarea id="f-outras" placeholder="Outras informações relevantes levantadas durante a entrevista..."></textarea>
+      </div>
+
+      <!-- OBS -->
+      <div class="fsec">
+        <div class="fsec-header">
+          <div class="fsec-icon">🗒️</div>
+          <span class="fsec-title">Observações do Entrevistador</span>
+        </div>
+        <textarea id="f-obs" placeholder="Anotações gerais sobre o aluno e o andamento da entrevista..."></textarea>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeForm()">Cancelar</button>
+      <button class="btn-save" onclick="saveAluno()">💾 Salvar Ficha</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DETAIL MODAL ===== -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-title" id="dt-title">Ficha do Aluno</div>
+      <div class="modal-subtitle" id="dt-sub"></div>
+    </div>
+    <div class="modal-body" id="dt-body"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeDetail()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">✅</span>
+  <span class="toast-msg" id="toast-msg">Ficha salva com sucesso!</span>
+</div>
+
+<!-- DB STATUS -->
+<div class="db-status">
+  <div class="db-dot"></div>
+  <span id="db-status-txt">Conectando ao banco de dados...</span>
+</div>
+
+<script>
+// ── IndexedDB Setup ──────────────────────────────────────────────────────────
+const DB_NAME = 'fichasJSC2026';
+const DB_VER  = 1;
+const STORE   = 'alunos';
+const SALAS   = ['1A','1B'];
+const CORES   = { '1A':'#3d7fff', '1B':'#b06aff' };
+const MAX     = 130;
+let sala = '1A';
+let db = null;
+let cache = { '1A': [], '1B': [] };
+
+function openDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE)) {
+        const os = db.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+        os.createIndex('sala', 'sala', { unique: false });
+      }
+    };
+    req.onsuccess = e => { db = e.target.result; res(db); };
+    req.onerror   = e => rej(e.target.error);
+  });
+}
+
+function getAllBySala(salaKey) {
+  return new Promise((res, rej) => {
+    const tx    = db.transaction(STORE, 'readonly');
+    const store = tx.objectStore(STORE);
+    const idx   = store.index('sala');
+    const req   = idx.getAll(salaKey);
+    req.onsuccess = () => res(req.result);
+    req.onerror   = () => rej(req.error);
+  });
+}
+
+function getAll() {
+  return new Promise((res, rej) => {
+    const tx    = db.transaction(STORE, 'readonly');
+    const store = tx.objectStore(STORE);
+    const req   = store.getAll();
+    req.onsuccess = () => res(req.result);
+    req.onerror   = () => rej(req.error);
+  });
+}
+
+function addRecord(data) {
+  return new Promise((res, rej) => {
+    const tx    = db.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    const req   = store.add(data);
+    req.onsuccess = () => res(req.result);
+    req.onerror   = () => rej(req.error);
+  });
+}
+
+function deleteRecord(id) {
+  return new Promise((res, rej) => {
+    const tx    = db.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    const req   = store.delete(id);
+    req.onsuccess = () => res();
+    req.onerror   = () => rej(req.error);
+  });
+}
+
+async function loadAllToCache() {
+  const all = await getAll();
+  cache = { '1A': [], '1B': [] };
+  all.forEach(r => { if (cache[r.sala]) cache[r.sala].push(r); });
+}
+
+// ── Toast ────────────────────────────────────────────────────────────────────
+function showToast(msg, icon='✅') {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent  = msg;
+  document.getElementById('toast-icon').textContent = icon;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── UI ───────────────────────────────────────────────────────────────────────
+function total() { return SALAS.reduce((a, s) => a + cache[s].length, 0); }
+
+function updateUI() {
+  const tg = total(), tc = cache[sala].length;
+  SALAS.forEach(s => {
+    const el = document.getElementById('count-' + s);
+    if (el) el.textContent = cache[s].length;
+  });
+  document.getElementById('sidebar-total').textContent = tg + ' / ' + MAX;
+  document.getElementById('total-fill').style.width = (tg / MAX * 100) + '%';
+  document.getElementById('stat-turma').textContent  = tc;
+  document.getElementById('stat-geral').textContent  = tg;
+  document.getElementById('stat-vagas').textContent  = Math.max(0, MAX - tg);
+  document.getElementById('bar-turma').style.width   = (tc / MAX * 100) + '%';
+  document.getElementById('bar-geral').style.width   = (tg / MAX * 100) + '%';
+  document.getElementById('bar-vagas').style.width   = (Math.max(0, MAX - tg) / MAX * 100) + '%';
+  document.getElementById('list-count').textContent  = tc + (tc === 1 ? ' aluno' : ' alunos');
+  document.getElementById('limit-warn').style.display = tg >= MAX ? 'flex' : 'none';
+}
+
+function setSala(s) {
+  sala = s;
+  SALAS.forEach(b => document.getElementById('btn-' + b).classList.toggle('active', b === s));
+  const cor  = CORES[s];
+  const dot  = document.getElementById('title-dot');
+  dot.style.background  = cor;
+  dot.style.color       = cor;
+  dot.style.boxShadow   = '0 0 12px ' + cor;
+  document.getElementById('title-sala').textContent  = s;
+  document.getElementById('bc-sala').textContent     = 'Turma ' + s;
+  renderList();
+  updateUI();
+}
+
+function initials(nome) {
+  return nome.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+}
+
+function renderList() {
+  const el   = document.getElementById('alunos-list');
+  const list = cache[sala];
+  const cor  = CORES[sala];
+  if (!list.length) {
+    el.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">Nenhum aluno na Turma ${sala}</div>
+        <div class="empty-sub">Clique em "Novo Aluno" para iniciar o cadastro</div>
+      </div>`;
+    return;
+  }
+  el.innerHTML = list.map(a => {
+    const badges = [];
+    if (a.turno)         badges.push(`<span class="badge badge-turno">${a.turno}</span>`);
+    if (a.filhos==='Sim')  badges.push(`<span class="badge badge-filhos">Filhos</span>`);
+    if (a.gravida==='Sim') badges.push(`<span class="badge badge-gravida">Grávida</span>`);
+    if (a.fuma==='Sim')    badges.push(`<span class="badge badge-fuma">Fumante</span>`);
+    if (a.alcool==='Sim')  badges.push(`<span class="badge badge-alcool">Álcool</span>`);
+    return `
+      <div class="aluno-card" onclick="openDetail(${a.id})" style="--cor:${cor}">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:${cor};border-radius:16px 0 0 16px;transition:opacity 0.2s;opacity:0" class="abar"></div>
+        <div class="aluno-avatar" style="background:${cor}18;color:${cor};border:1px solid ${cor}28">${initials(a.nome)}</div>
+        <div class="aluno-info">
+          <div class="aluno-nome">${a.nome}</div>
+          <div class="aluno-meta">
+            ${a.idade  ? '<span>' + a.idade  + ' anos</span>' : ''}
+            ${a.genero ? '<span>' + a.genero + '</span>'       : ''}
+            ${a.raca   ? '<span>' + a.raca   + '</span>'       : ''}
+            ${a.bairro ? '<span>📍 ' + a.bairro + '</span>'   : ''}
+          </div>
+        </div>
+        <div class="aluno-badges">${badges.join('')}</div>
+        <button class="btn-del" onclick="event.stopPropagation();delAluno(${a.id})" title="Remover">✕</button>
+      </div>`;
+  }).join('');
+  // hover bar
+  document.querySelectorAll('.aluno-card').forEach(card => {
+    const bar = card.querySelector('.abar');
+    card.addEventListener('mouseenter', () => { if(bar) bar.style.opacity = '1'; });
+    card.addEventListener('mouseleave', () => { if(bar) bar.style.opacity = '0'; });
+  });
+}
+
+// ── FORM ─────────────────────────────────────────────────────────────────────
+function openForm() {
+  if (total() >= MAX) { showToast('Limite de 130 alunos atingido!', '⚠️'); return; }
+  const cor = CORES[sala];
+  document.getElementById('fm-dot').style.background  = cor;
+  document.getElementById('fm-dot').style.boxShadow   = '0 0 10px ' + cor;
+  document.getElementById('fm-sala').textContent       = sala;
+  document.getElementById('form-modal').classList.add('open');
+}
+
+function closeForm()   { document.getElementById('form-modal').classList.remove('open');   clearForm(); }
+function closeDetail() { document.getElementById('detail-modal').classList.remove('open'); }
+
+function clearForm() {
+  ['f-nome','f-idade','f-serie','f-funcao','f-bairro','f-obs','f-outras',
+   'f-doenca-qual','f-med-qual','f-filhos-qtd','f-irmaos-qtd','f-comp-qtd','f-cel-qtd']
+    .forEach(id => { const e = document.getElementById(id); if(e) e.value = ''; });
+  ['f-genero','f-raca','f-moradia'].forEach(id => { const e = document.getElementById(id); if(e) e.value = ''; });
+  ['cond-filhos','cond-irmaos','cond-comp','cond-cel','cond-doenca','cond-med']
+    .forEach(id => { const e = document.getElementById(id); if(e) e.style.display = 'none'; });
+  document.querySelectorAll('#form-modal input[type=radio]').forEach(r => r.checked = false);
+}
+
+function showCond(id, show) {
+  const e = document.getElementById(id);
+  if (e) e.style.display = show ? 'block' : 'none';
+}
+function radio(name) { const e = document.querySelector(`input[name="${name}"]:checked`); return e ? e.value : ''; }
+function val(id)     { const e = document.getElementById(id); return e ? e.value : ''; }
+
+async function saveAluno() {
+  const nome = val('f-nome').trim();
+  if (!nome) { showToast('Informe o nome do aluno.', '⚠️'); return; }
+  if (total() >= MAX) { showToast('Limite de 130 alunos atingido!', '⚠️'); return; }
+  const record = {
+    sala,
+    nome, idade: val('f-idade'), genero: val('f-genero'), raca: val('f-raca'),
+    serie: val('f-serie'), funcao: val('f-funcao'), turno: radio('turno'),
+    filhos: radio('filhos'), filhosQtd: val('f-filhos-qtd'),
+    irmaos: radio('irmaos'), irmaosQtd: val('f-irmaos-qtd'),
+    gravida: radio('gravida'), bairro: val('f-bairro'), moradia: val('f-moradia'),
+    esgoto: radio('esgoto'), computador: radio('computador'), compQtd: val('f-comp-qtd'),
+    celular: radio('celular'), celQtd: val('f-cel-qtd'),
+    doenca: radio('doenca'), doencaQual: val('f-doenca-qual'),
+    medicamento: radio('medicamento'), medQual: val('f-med-qual'),
+    fuma: radio('fuma'), alcool: radio('alcool'),
+    convivencia: radio('convivencia'), amigos: radio('amigos'), bullying: radio('bullying'),
+    outras: val('f-outras'), obs: val('f-obs'),
+    data: new Date().toLocaleDateString('pt-BR')
+  };
+  try {
+    const id = await addRecord(record);
+    record.id = id;
+    cache[sala].push(record);
+    closeForm();
+    renderList();
+    updateUI();
+    showToast('Ficha de ' + nome + ' salva!', '✅');
+  } catch(e) {
+    showToast('Erro ao salvar. Tente novamente.', '❌');
+    console.error(e);
+  }
+}
+
+async function delAluno(id) {
+  const a = cache[sala].find(x => x.id === id);
+  if (!a) return;
+  if (!confirm(`Remover a ficha de "${a.nome}"?\n\nEssa ação não poderá ser desfeita.`)) return;
+  try {
+    await deleteRecord(id);
+    cache[sala] = cache[sala].filter(x => x.id !== id);
+    renderList();
+    updateUI();
+    showToast('Ficha removida.', '🗑️');
+  } catch(e) {
+    showToast('Erro ao remover.', '❌');
+  }
+}
+
+function openDetail(id) {
+  const a = cache[sala].find(x => x.id === id);
+  if (!a) return;
+  const cor = CORES[sala];
+  document.getElementById('dt-title').innerHTML =
+    `<span style="width:10px;height:10px;border-radius:50%;background:${cor};display:inline-block;margin-right:10px;box-shadow:0 0 8px ${cor}"></span>${a.nome}`;
+  document.getElementById('dt-sub').textContent = `Turma ${sala} · Data da entrevista: ${a.data || '—'}`;
+  const rows = [
+    ['Turma', sala],
+    ['Idade', a.idade || '—'],
+    ['Gênero', a.genero || '—'],
+    ['Raça / Etnia', a.raca || '—'],
+    ['Série / Ano', a.serie || '—'],
+    ['Função / Cargo', a.funcao || '—'],
+    ['Turno', a.turno || '—'],
+    ['Filhos', a.filhos === 'Sim' ? `Sim (${a.filhosQtd || '?'} filho(s))` : (a.filhos || '—')],
+    ['Irmãos', a.irmaos === 'Sim' ? `Sim (${a.irmaosQtd || '?'} irmão(s))` : (a.irmaos || '—')],
+    ['Grávida', a.gravida || '—'],
+    ['Bairro onde vive', a.bairro || '—'],
+    ['Tipo de moradia', a.moradia || '—'],
+    ['Esgotamento sanitário', a.esgoto || '—'],
+    ['Computador em casa', a.computador === 'Sim' ? `Sim (${a.compQtd || '?'} pessoa(s))` : (a.computador || '—')],
+    ['Celular em casa', a.celular === 'Sim' ? `Sim (${a.celQtd || '?'} pessoa(s))` : (a.celular || '—')],
+    ['Doença / Problema de saúde', a.doenca === 'Sim' ? `Sim — ${a.doencaQual}` : (a.doenca || '—')],
+    ['Medicamento regular', a.medicamento === 'Sim' ? `Sim — ${a.medQual}` : (a.medicamento || '—')],
+    ['Fuma', a.fuma || '—'],
+    ['Consome álcool', a.alcool || '—'],
+    ['Convivência na escola', a.convivencia || '—'],
+    ['Facilidade em fazer amigos', a.amigos || '—'],
+    ['Sofreu / presenciou bullying', a.bullying || '—'],
+  ];
+  document.getElementById('dt-body').innerHTML = `
+    <div class="dt-grid">
+      ${rows.map(([k, v]) => `<div class="dt-row"><span class="dt-key">${k}</span><span class="dt-val">${v}</span></div>`).join('')}
+    </div>
+    ${a.outras ? `<div class="dt-sec-lbl">Outras perguntas pertinentes</div><div class="obs-box">${a.outras}</div>` : ''}
+    <div class="dt-sec-lbl">Observações do Entrevistador</div>
+    <div class="obs-box">${a.obs || '(sem observações)'}</div>
+  `;
+  document.getElementById('detail-modal').classList.add('open');
+}
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', function(e) {
+    if (e.target === this) {
+      this.classList.remove('open');
+      if (this.id === 'form-modal') clearForm();
+    }
+  });
+});
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+(async () => {
+  const statusEl = document.getElementById('db-status-txt');
+  try {
+    await openDB();
+    await loadAllToCache();
+    statusEl.textContent = 'Banco de dados IndexedDB — dados seguros';
+    setSala('1A');
+    showToast('Sistema carregado! Dados preservados.', '🗄️');
+  } catch (err) {
+    statusEl.textContent = 'Erro no banco de dados — usando localStorage';
+    console.error('IndexedDB error:', err);
+    // Fallback to localStorage
+    try {
+      const saved = JSON.parse(localStorage.getItem('fichasJSC2026') || '{"1A":[],"1B":[]}');
+      let nextId = 1;
+      SALAS.forEach(s => {
+        cache[s] = (saved[s] || []).map(r => ({ ...r, id: r.id || nextId++ }));
+      });
+    } catch(e2) { cache = { '1A':[], '1B':[] }; }
+
+    // Override save/delete to use localStorage
+    const origSave = saveAluno;
+    window.saveAluno = async function() {
+      const nome = val('f-nome').trim();
+      if (!nome) { showToast('Informe o nome do aluno.', '⚠️'); return; }
+      if (total() >= MAX) { showToast('Limite atingido!', '⚠️'); return; }
+      const allIds = [...cache['1A'], ...cache['1B']].map(x=>x.id);
+      const newId = allIds.length ? Math.max(...allIds) + 1 : 1;
+      const record = {
+        id: newId, sala,
+        nome, idade:val('f-idade'), genero:val('f-genero'), raca:val('f-raca'),
+        serie:val('f-serie'), funcao:val('f-funcao'), turno:radio('turno'),
+        filhos:radio('filhos'), filhosQtd:val('f-filhos-qtd'),
+        irmaos:radio('irmaos'), irmaosQtd:val('f-irmaos-qtd'),
+        gravida:radio('gravida'), bairro:val('f-bairro'), moradia:val('f-moradia'),
+        esgoto:radio('esgoto'), computador:radio('computador'), compQtd:val('f-comp-qtd'),
+        celular:radio('celular'), celQtd:val('f-cel-qtd'),
+        doenca:radio('doenca'), doencaQual:val('f-doenca-qual'),
+        medicamento:radio('medicamento'), medQual:val('f-med-qual'),
+        fuma:radio('fuma'), alcool:radio('alcool'),
+        convivencia:radio('convivencia'), amigos:radio('amigos'), bullying:radio('bullying'),
+        outras:val('f-outras'), obs:val('f-obs'),
+        data:new Date().toLocaleDateString('pt-BR')
+      };
+      cache[sala].push(record);
+      try { localStorage.setItem('fichasJSC2026', JSON.stringify(cache)); } catch(e){}
+      closeForm(); renderList(); updateUI();
+      showToast('Ficha de ' + nome + ' salva!', '✅');
+    };
+    window.delAluno = async function(id) {
+      const a = cache[sala].find(x=>x.id===id);
+      if (!a) return;
+      if (!confirm(`Remover a ficha de "${a.nome}"?`)) return;
+      cache[sala] = cache[sala].filter(x=>x.id!==id);
+      try { localStorage.setItem('fichasJSC2026', JSON.stringify(cache)); } catch(e){}
+      renderList(); updateUI();
+      showToast('Ficha removida.', '🗑️');
+    };
+    setSala('1A');
+  }
+})();
+</script>
+</body>
+</html>
